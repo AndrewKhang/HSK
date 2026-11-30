@@ -1,0 +1,19 @@
+{
+  "name": "@meow/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./scripts/schema.ts"
+  },
+  "scripts": {
+    "extract": "node scripts/extract.mjs input/meow.html data",
+    "normalize": "node scripts/normalize.ts data",
+    "split": "node scripts/split.ts data",
+    "build": "npm run extract && npm run normalize && npm run split"
+  },
+  "dependencies": {
+    "pinyin-pro": "^3.29.5",
+    "zod": "^4.6.7"
+  }
+}

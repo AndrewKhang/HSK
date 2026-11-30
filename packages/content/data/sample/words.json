@@ -1,0 +1,1021 @@
+[
+ {
+  "id": "同学",
+  "hanzi": "同学",
+  "pinyin": "tóngxué",
+  "meaning": {
+   "vi": "bạn học",
+   "en": "classmate"
+  },
+  "emoji": "🧑‍🤝‍🧑",
+  "breakdown": "同 = 冂 + 一 + 口 (khẩu) → cùng chung một miệng, cùng nhau · 学 (học) → người cùng học",
+  "pos": [
+   "n."
+  ],
+  "proper": false,
+  "level": 1,
+  "examples": [
+   {
+    "segments": [
+     "他",
+     "是",
+     "我",
+     "的",
+     "同学"
+    ],
+    "pinyin": "Tā shì wǒ de tóngxué",
+    "vi": "Anh ấy là bạn học của tôi",
+    "en": "He is my classmate"
+   }
+  ]
+ },
+ {
+  "id": "出租车",
+  "hanzi": "出租车",
+  "pinyin": "chūzūchē",
+  "meaning": {
+   "vi": "taxi",
+   "en": "taxi"
+  },
+  "emoji": "🚕",
+  "breakdown": "出 = 凵 + 屮 (cây mọc ra) → đi ra · 租 = 禾 (hòa: lúa) + 且 (thả) → thuê · 车 (xa: xe) → xe cho thuê",
+  "pos": [
+   "n."
+  ],
+  "proper": false,
+  "level": 1,
+  "examples": [
+   {
+    "segments": [
+     "我们",
+     "坐",
+     "出租车",
+     "去",
+     "机场",
+     "吧"
+    ],
+    "pinyin": "wǒmen zuò chūzūchē qù jīchǎng ba",
+    "vi": "Chúng ta đi taxi ra sân bay nhé.",
+    "en": "Let's take a taxi to the airport."
+   }
+  ]
+ },
+ {
+  "id": "问题",
+  "hanzi": "问题",
+  "pinyin": "wèntí",
+  "meaning": {
+   "vi": "câu hỏi; vấn đề",
+   "en": "question; problem"
+  },
+  "emoji": "❔",
+  "breakdown": "问 = 门 (cửa) + 口 (miệng) → hỏi · 题 = 是 + 页 (đầu trang) → đề bài. 问题 = câu hỏi, vấn đề",
+  "pos": [
+   "n."
+  ],
+  "proper": false,
+  "level": 1,
+  "examples": [
+   {
+    "segments": [
+     "我",
+     "有",
+     "一",
+     "个",
+     "问题"
+    ],
+    "pinyin": "Wǒ yǒu yí gè wèntí",
+    "vi": "Tôi có một câu hỏi",
+    "en": "I have a question"
+   }
+  ]
+ },
+ {
+  "id": "飞机",
+  "hanzi": "飞机",
+  "pinyin": "fēijī",
+  "meaning": {
+   "vi": "máy bay",
+   "en": "plane"
+  },
+  "emoji": "✈️",
+  "breakdown": "飞 (phi: bay, hình đôi cánh) · 机 = 木 (mộc: gỗ) + 几 (kỷ) → cỗ máy → máy bay",
+  "pos": [
+   "n."
+  ],
+  "proper": false,
+  "level": 1,
+  "examples": [
+   {
+    "segments": [
+     "飞机",
+     "飞",
+     "得",
+     "很",
+     "高"
+    ],
+    "pinyin": "fēijī fēi de hěn gāo",
+    "vi": "Máy bay bay rất cao.",
+    "en": "The airplane flies very high."
+   }
+  ]
+ },
+ {
+  "id": "机场",
+  "hanzi": "机场",
+  "pinyin": "jīchǎng",
+  "meaning": {
+   "vi": "sân bay",
+   "en": "airport"
+  },
+  "emoji": "🛫",
+  "breakdown": "机 (máy, ở đây là máy bay) + 场 = 土 (thổ: đất) + 汤 (thang) → bãi đất rộng → sân bay",
+  "pos": [
+   "n."
+  ],
+  "proper": false,
+  "level": 1,
+  "examples": [
+   {
+    "segments": [
+     "我",
+     "去",
+     "机场",
+     "接",
+     "朋友"
+    ],
+    "pinyin": "wǒ qù jīchǎng jiē péngyou",
+    "vi": "Tôi ra sân bay đón bạn.",
+    "en": "I'm going to the airport to pick up a friend."
+   }
+  ]
+ },
+ {
+  "id": "教室",
+  "hanzi": "教室",
+  "pinyin": "jiàoshì",
+  "meaning": {
+   "vi": "phòng học, lớp học",
+   "en": "classroom"
+  },
+  "emoji": "🏫",
+  "breakdown": "教 = 孝 (hiếu) + 攵 (phộc: tay cầm roi) → dạy dỗ · 室 = 宀 (mái nhà) + 至 (chí: đến) → căn phòng",
+  "pos": [],
+  "proper": false,
+  "level": 1,
+  "examples": [
+   {
+    "segments": [
+     "我们",
+     "的",
+     "教室",
+     "很",
+     "大"
+    ],
+    "pinyin": "wǒmen de jiàoshì hěn dà",
+    "vi": "Lớp học của chúng tôi rất rộng.",
+    "en": "Our classroom is very big."
+   }
+  ]
+ },
+ {
+  "id": "作业",
+  "hanzi": "作业",
+  "pinyin": "zuòyè",
+  "meaning": {
+   "vi": "bài tập về nhà",
+   "en": "homework"
+  },
+  "emoji": "📝",
+  "breakdown": "作 = 亻 (nhân: người) + 乍 (sạ) → làm, tạo ra · 业 (nghiệp: việc, nghề) → việc phải làm",
+  "pos": [],
+  "proper": false,
+  "level": 1,
+  "examples": [
+   {
+    "segments": [
+     "你",
+     "做",
+     "完",
+     "作业",
+     "了",
+     "吗"
+    ],
+    "pinyin": "nǐ zuò wán zuòyè le ma",
+    "vi": "Bạn làm xong bài tập chưa?",
+    "en": "Have you finished your homework?"
+   }
+  ]
+ },
+ {
+  "id": "考试",
+  "hanzi": "考试",
+  "pinyin": "kǎoshì",
+  "meaning": {
+   "vi": "kỳ thi, thi",
+   "en": "exam; to take an exam"
+  },
+  "emoji": "💯",
+  "breakdown": "考 = 耂 (lão: người già) + 丂 → kiểm tra · 试 = 讠 (ngôn: lời nói) + 式 (thức: mẫu) → thử bằng câu hỏi",
+  "pos": [],
+  "proper": false,
+  "level": 1,
+  "examples": [
+   {
+    "segments": [
+     "明天",
+     "我们",
+     "有",
+     "考试"
+    ],
+    "pinyin": "míngtiān wǒmen yǒu kǎoshì",
+    "vi": "Ngày mai chúng tôi có bài thi.",
+    "en": "We have an exam tomorrow."
+   }
+  ]
+ },
+ {
+  "id": "懂",
+  "hanzi": "懂",
+  "pinyin": "dǒng",
+  "meaning": {
+   "vi": "hiểu",
+   "en": "to understand"
+  },
+  "emoji": "💡",
+  "breakdown": "懂 = 忄 (tâm đứng: lòng) + 董 (đổng) → trong lòng thông suốt → hiểu",
+  "pos": [],
+  "proper": false,
+  "level": 1,
+  "examples": [
+   {
+    "segments": [
+     "这个",
+     "问题",
+     "我",
+     "不",
+     "懂"
+    ],
+    "pinyin": "zhège wèntí wǒ bù dǒng",
+    "vi": "Câu hỏi này tôi không hiểu.",
+    "en": "I don't understand this question."
+   }
+  ]
+ },
+ {
+  "id": "路",
+  "hanzi": "路",
+  "pinyin": "lù",
+  "meaning": {
+   "vi": "đường",
+   "en": "road, way"
+  },
+  "emoji": "🛣️",
+  "breakdown": "路 = 足 (túc: chân) + 各 (các: mỗi) → nơi mỗi bàn chân đi qua",
+  "pos": [],
+  "proper": false,
+  "level": 1,
+  "examples": [
+   {
+    "segments": [
+     "这",
+     "条",
+     "路",
+     "很",
+     "长"
+    ],
+    "pinyin": "zhè tiáo lù hěn cháng",
+    "vi": "Con đường này rất dài.",
+    "en": "This road is very long."
+   }
+  ]
+ },
+ {
+  "id": "票",
+  "hanzi": "票",
+  "pinyin": "piào",
+  "meaning": {
+   "vi": "vé",
+   "en": "ticket"
+  },
+  "emoji": "🎫",
+  "breakdown": "票 = 覀 (che phủ) + 示 (thị: báo hiệu) → tờ giấy làm bằng chứng → vé",
+  "pos": [],
+  "proper": false,
+  "level": 1,
+  "examples": [
+   {
+    "segments": [
+     "我",
+     "买",
+     "了",
+     "两",
+     "张",
+     "火车",
+     "票"
+    ],
+    "pinyin": "wǒ mǎi le liǎng zhāng huǒchē piào",
+    "vi": "Tôi đã mua hai vé tàu hỏa.",
+    "en": "I bought two train tickets."
+   }
+  ]
+ },
+ {
+  "id": "准备",
+  "hanzi": "准备",
+  "pinyin": "zhǔnbèi",
+  "meaning": {
+   "vi": "chuẩn bị",
+   "en": "to prepare"
+  },
+  "emoji": "🎒",
+  "breakdown": "准 = 冫 (băng) + 隹 (chuy: chim) → chuẩn xác, đúng mực; 备 = 夂 + 田 → đầy đủ, sẵn sàng",
+  "pos": [],
+  "proper": false,
+  "level": 2,
+  "examples": [
+   {
+    "segments": [
+     "我",
+     "在",
+     "准备",
+     "考试"
+    ],
+    "pinyin": "wǒ zài zhǔnbèi kǎoshì",
+    "vi": "Tôi đang chuẩn bị cho kỳ thi.",
+    "en": "I am preparing for the exam."
+   }
+  ]
+ },
+ {
+  "id": "帮助",
+  "hanzi": "帮助",
+  "pinyin": "bāngzhù",
+  "meaning": {
+   "vi": "giúp đỡ",
+   "en": "to help; help"
+  },
+  "emoji": "🤝",
+  "breakdown": "帮 = 邦 (bang: nước) + 巾 (cân: khăn); 助 = 且 + 力 (lực: sức) → thêm sức cho người khác",
+  "pos": [],
+  "proper": false,
+  "level": 2,
+  "examples": [
+   {
+    "segments": [
+     "谢谢",
+     "你",
+     "的",
+     "帮助"
+    ],
+    "pinyin": "xièxie nǐ de bāngzhù",
+    "vi": "Cảm ơn sự giúp đỡ của bạn.",
+    "en": "Thank you for your help."
+   }
+  ]
+ },
+ {
+  "id": "开始",
+  "hanzi": "开始",
+  "pinyin": "kāishǐ",
+  "meaning": {
+   "vi": "bắt đầu",
+   "en": "to begin"
+  },
+  "emoji": "▶️",
+  "breakdown": "开 = hình hai tay mở then cửa (门 giản lược); 始 = 女 (nữ) + 台 (thai) → khởi đầu của sự sống",
+  "pos": [],
+  "proper": false,
+  "level": 2,
+  "examples": [
+   {
+    "segments": [
+     "现在",
+     "开始",
+     "上课"
+    ],
+    "pinyin": "xiànzài kāishǐ shàngkè",
+    "vi": "Bây giờ bắt đầu vào học.",
+    "en": "Class starts now."
+   }
+  ]
+ },
+ {
+  "id": "回答",
+  "hanzi": "回答",
+  "pinyin": "huídá",
+  "meaning": {
+   "vi": "trả lời",
+   "en": "to answer"
+  },
+  "emoji": "🙋",
+  "breakdown": "回 = hình xoáy nước quay lại → quay về; 答 = 竹 (trúc) + 合 (hợp) → khớp lại như nắp ống tre",
+  "pos": [],
+  "proper": false,
+  "level": 2,
+  "examples": [
+   {
+    "segments": [
+     "请",
+     "回答",
+     "我",
+     "的",
+     "问题"
+    ],
+    "pinyin": "qǐng huídá wǒ de wèntí",
+    "vi": "Xin hãy trả lời câu hỏi của tôi.",
+    "en": "Please answer my question."
+   }
+  ]
+ },
+ {
+  "id": "练习",
+  "hanzi": "练习",
+  "pinyin": "liànxí",
+  "meaning": {
+   "vi": "luyện tập",
+   "en": "to practice; exercise"
+  },
+  "emoji": "🏋️",
+  "breakdown": "练 = 纟 (mịch: sợi tơ) + 东 → rèn tơ cho mềm, luyện; 习 = hình chim non vỗ cánh tập bay",
+  "pos": [],
+  "proper": false,
+  "level": 2,
+  "examples": [
+   {
+    "segments": [
+     "我",
+     "每天",
+     "练习",
+     "写",
+     "汉字"
+    ],
+    "pinyin": "wǒ měitiān liànxí xiě Hànzì",
+    "vi": "Mỗi ngày tôi luyện viết chữ Hán.",
+    "en": "I practice writing Chinese characters every day."
+   }
+  ]
+ },
+ {
+  "id": "复习",
+  "hanzi": "复习",
+  "pinyin": "fùxí",
+  "meaning": {
+   "vi": "ôn tập",
+   "en": "to review"
+  },
+  "emoji": "📖",
+  "breakdown": "复 = 夊 (đi chậm) + phần gợi âm → đi lại lần nữa, lặp lại; 习 = chim tập bay → làm đi làm lại",
+  "pos": [],
+  "proper": false,
+  "level": 2,
+  "examples": [
+   {
+    "segments": [
+     "考试",
+     "以前",
+     "我",
+     "要",
+     "复习"
+    ],
+    "pinyin": "kǎoshì yǐqián wǒ yào fùxí",
+    "vi": "Trước khi thi tôi phải ôn bài.",
+    "en": "I need to review before the exam."
+   }
+  ]
+ },
+ {
+  "id": "公共汽车",
+  "hanzi": "公共汽车",
+  "pinyin": "gōnggòng qìchē",
+  "meaning": {
+   "vi": "xe buýt",
+   "en": "bus"
+  },
+  "emoji": "🚌",
+  "breakdown": "公 = 八 (chia ra) + 厶 (riêng) → chia cho mọi người = công cộng; 汽 = 氵 (thủy) + 气 (khí) → hơi nước; 车 = xe",
+  "pos": [],
+  "proper": false,
+  "level": 2,
+  "examples": [
+   {
+    "segments": [
+     "我",
+     "坐",
+     "公共汽车",
+     "去",
+     "学校"
+    ],
+    "pinyin": "wǒ zuò gōnggòng qìchē qù xuéxiào",
+    "vi": "Tôi đi xe buýt đến trường.",
+    "en": "I take the bus to school."
+   }
+  ]
+ },
+ {
+  "id": "地铁",
+  "hanzi": "地铁",
+  "pinyin": "dìtiě",
+  "meaning": {
+   "vi": "tàu điện ngầm",
+   "en": "subway"
+  },
+  "emoji": "🚇",
+  "breakdown": "地 = 土 (thổ: đất) + 也 → mặt đất; 铁 = 钅 (kim: kim loại) + 失 → sắt, đường ray sắt",
+  "pos": [],
+  "proper": false,
+  "level": 2,
+  "examples": [
+   {
+    "segments": [
+     "坐",
+     "地铁",
+     "很",
+     "快"
+    ],
+    "pinyin": "zuò dìtiě hěn kuài",
+    "vi": "Đi tàu điện ngầm rất nhanh.",
+    "en": "Taking the subway is very fast."
+   }
+  ]
+ },
+ {
+  "id": "自行车",
+  "hanzi": "自行车",
+  "pinyin": "zìxíngchē",
+  "meaning": {
+   "vi": "xe đạp",
+   "en": "bicycle"
+  },
+  "emoji": "🚲",
+  "breakdown": "自 = hình cái mũi → bản thân, tự; 行 = hình ngã tư → đi; 车 = xe → xe tự đi bằng sức mình",
+  "pos": [],
+  "proper": false,
+  "level": 2,
+  "examples": [
+   {
+    "segments": [
+     "他",
+     "骑",
+     "自行车",
+     "上班"
+    ],
+    "pinyin": "tā qí zìxíngchē shàngbān",
+    "vi": "Anh ấy đi xe đạp đi làm.",
+    "en": "He rides a bicycle to work."
+   }
+  ]
+ },
+ {
+  "id": "火车站",
+  "hanzi": "火车站",
+  "pinyin": "huǒchēzhàn",
+  "meaning": {
+   "vi": "ga tàu hỏa",
+   "en": "train station"
+  },
+  "emoji": "🚉",
+  "breakdown": "火 = hình ngọn lửa (tàu hơi nước chạy bằng lửa); 站 = 立 (lập: đứng) + 占 (chiếm) → chỗ đứng chờ",
+  "pos": [],
+  "proper": false,
+  "level": 2,
+  "examples": [
+   {
+    "segments": [
+     "火车站",
+     "离",
+     "这儿",
+     "不",
+     "远"
+    ],
+    "pinyin": "huǒchēzhàn lí zhèr bù yuǎn",
+    "vi": "Ga tàu cách đây không xa.",
+    "en": "The train station is not far from here."
+   }
+  ]
+ },
+ {
+  "id": "旅游",
+  "hanzi": "旅游",
+  "pinyin": "lǚyóu",
+  "meaning": {
+   "vi": "du lịch",
+   "en": "to travel; tourism"
+  },
+  "emoji": "🧳",
+  "breakdown": "旅 = 方 (cờ) + người dưới cờ → đoàn người đi xa; 游 = 氵 (thủy: nước) + 斿 → rong chơi như bơi",
+  "pos": [],
+  "proper": false,
+  "level": 2,
+  "examples": [
+   {
+    "segments": [
+     "假期",
+     "我们",
+     "去",
+     "北京",
+     "旅游"
+    ],
+    "pinyin": "jiàqī wǒmen qù Běijīng lǚyóu",
+    "vi": "Kỳ nghỉ chúng tôi đi Bắc Kinh du lịch.",
+    "en": "During the holiday we're traveling to Beijing."
+   }
+  ]
+ },
+ {
+  "id": "骑",
+  "hanzi": "骑",
+  "pinyin": "qí",
+  "meaning": {
+   "vi": "cưỡi, đi (xe đạp, xe máy)",
+   "en": "to ride"
+  },
+  "emoji": "🚴",
+  "breakdown": "骑 = 马 (mã: ngựa) + 奇 (kỳ: phần gợi âm) → cưỡi ngựa, sau mở rộng sang xe đạp",
+  "pos": [],
+  "proper": false,
+  "level": 2,
+  "examples": [
+   {
+    "segments": [
+     "你",
+     "会",
+     "骑",
+     "自行车",
+     "吗"
+    ],
+    "pinyin": "nǐ huì qí zìxíngchē ma",
+    "vi": "Bạn biết đi xe đạp không?",
+    "en": "Can you ride a bicycle?"
+   }
+  ]
+ },
+ {
+  "id": "迟到",
+  "hanzi": "迟到",
+  "pinyin": "chídào",
+  "meaning": {
+   "vi": "đến muộn",
+   "en": "to be late"
+  },
+  "emoji": "⏰",
+  "breakdown": "迟 = 辶 (sước: đi) + 尺 (thước) → đi chậm; 到 = 至 (chí: đến) + 刂 (đao) → đã đến nơi",
+  "pos": [],
+  "proper": false,
+  "level": 2,
+  "examples": [
+   {
+    "segments": [
+     "今天",
+     "我",
+     "又",
+     "迟到",
+     "了"
+    ],
+    "pinyin": "jīntiān wǒ yòu chídào le",
+    "vi": "Hôm nay tôi lại đến muộn rồi.",
+    "en": "I'm late again today."
+   }
+  ]
+ },
+ {
+  "id": "网站",
+  "hanzi": "网站",
+  "pinyin": "wǎngzhàn",
+  "meaning": {
+   "vi": "trang web",
+   "en": "website"
+  },
+  "emoji": "🌐",
+  "breakdown": "网 (網) = hình tấm lưới → mạng; 站 = 立 (đứng) + 占 (chiếm) → đứng lại → trạm, điểm",
+  "pos": [],
+  "proper": false,
+  "level": 3,
+  "examples": [
+   {
+    "segments": [
+     "这个",
+     "网站",
+     "很",
+     "有用"
+    ],
+    "pinyin": "zhège wǎngzhàn hěn yǒuyòng",
+    "vi": "Trang web này rất hữu ích.",
+    "en": "This website is very useful."
+   }
+  ]
+ },
+ {
+  "id": "网络",
+  "hanzi": "网络",
+  "pinyin": "wǎngluò",
+  "meaning": {
+   "vi": "mạng, internet",
+   "en": "network, internet"
+  },
+  "emoji": "📶",
+  "breakdown": "网 = lưới; 络 (絡) = 纟 (mịch: sợi tơ) + 各 (các: âm) → mạng lưới sợi liên kết",
+  "pos": [],
+  "proper": false,
+  "level": 3,
+  "examples": [
+   {
+    "segments": [
+     "这里",
+     "的",
+     "网络",
+     "不",
+     "太",
+     "好"
+    ],
+    "pinyin": "zhèlǐ de wǎngluò bú tài hǎo",
+    "vi": "Mạng ở đây không tốt lắm.",
+    "en": "The network here is not very good."
+   }
+  ]
+ },
+ {
+  "id": "软件",
+  "hanzi": "软件",
+  "pinyin": "ruǎnjiàn",
+  "meaning": {
+   "vi": "phần mềm",
+   "en": "software"
+  },
+  "emoji": "📲",
+  "breakdown": "软 (軟) = 车 (xa) + 欠 → mềm; 件 = 亻 (nhân) + 牛 → từng món, từng cái",
+  "pos": [],
+  "proper": false,
+  "level": 3,
+  "examples": [
+   {
+    "segments": [
+     "这个",
+     "软件",
+     "可以",
+     "翻译",
+     "中文"
+    ],
+    "pinyin": "zhège ruǎnjiàn kěyǐ fānyì Zhōngwén",
+    "vi": "Phần mềm này có thể dịch tiếng Trung.",
+    "en": "This software can translate Chinese."
+   }
+  ]
+ },
+ {
+  "id": "密码",
+  "hanzi": "密码",
+  "pinyin": "mìmǎ",
+  "meaning": {
+   "vi": "mật khẩu",
+   "en": "password"
+  },
+  "emoji": "🔑",
+  "breakdown": "密 = 宓 + 山 → kín, bí mật; 码 (碼) = 石 (thạch) + 马 (mã: âm) → mã, con số",
+  "pos": [],
+  "proper": false,
+  "level": 3,
+  "examples": [
+   {
+    "segments": [
+     "请",
+     "输入",
+     "你",
+     "的",
+     "密码"
+    ],
+    "pinyin": "qǐng shūrù nǐ de mìmǎ",
+    "vi": "Vui lòng nhập mật khẩu của bạn.",
+    "en": "Please enter your password."
+   }
+  ]
+ },
+ {
+  "id": "下载",
+  "hanzi": "下载",
+  "pinyin": "xiàzài",
+  "meaning": {
+   "vi": "tải xuống",
+   "en": "to download"
+  },
+  "emoji": "⬇️",
+  "breakdown": "下 = dưới, xuống; 载 (載) = 车 (xa: xe) + 戋 (âm) → xe chở hàng → chuyên chở, tải",
+  "pos": [],
+  "proper": false,
+  "level": 3,
+  "examples": [
+   {
+    "segments": [
+     "我",
+     "在",
+     "下载",
+     "一个",
+     "游戏"
+    ],
+    "pinyin": "wǒ zài xiàzài yí ge yóuxì",
+    "vi": "Tôi đang tải một trò chơi.",
+    "en": "I am downloading a game."
+   }
+  ]
+ },
+ {
+  "id": "聊天",
+  "hanzi": "聊天",
+  "pinyin": "liáotiān",
+  "meaning": {
+   "vi": "trò chuyện, chat",
+   "en": "to chat"
+  },
+  "emoji": "💬",
+  "breakdown": "聊 = 耳 (nhĩ: tai) + 卯 (âm) → nói chuyện lắng nghe nhau; 天 = 一 + 大 → trời (聊天 là nói chuyện phiếm)",
+  "pos": [],
+  "proper": false,
+  "level": 3,
+  "examples": [
+   {
+    "segments": [
+     "我们",
+     "每天",
+     "在",
+     "网上",
+     "聊天"
+    ],
+    "pinyin": "wǒmen měitiān zài wǎngshàng liáotiān",
+    "vi": "Chúng tôi trò chuyện trên mạng mỗi ngày.",
+    "en": "We chat online every day."
+   }
+  ]
+ },
+ {
+  "id": "视频",
+  "hanzi": "视频",
+  "pinyin": "shìpín",
+  "meaning": {
+   "vi": "video",
+   "en": "video"
+  },
+  "emoji": "🎬",
+  "breakdown": "视 (視) = 礻 + 见 (kiến: thấy) → nhìn; 频 (頻) = 步 + 页 (hiệt: đầu người) → tần suất, hình ảnh liên tiếp",
+  "pos": [],
+  "proper": false,
+  "level": 3,
+  "examples": [
+   {
+    "segments": [
+     "他",
+     "喜欢",
+     "看",
+     "搞笑",
+     "视频"
+    ],
+    "pinyin": "tā xǐhuan kàn gǎoxiào shìpín",
+    "vi": "Anh ấy thích xem video hài.",
+    "en": "He likes watching funny videos."
+   }
+  ]
+ },
+ {
+  "id": "屏幕",
+  "hanzi": "屏幕",
+  "pinyin": "píngmù",
+  "meaning": {
+   "vi": "màn hình",
+   "en": "screen"
+  },
+  "emoji": "🖥️",
+  "breakdown": "屏 = 尸 (mái che) + 并 → bình phong, tấm chắn; 幕 = 莫 (mạc: âm) + 巾 (khăn) → tấm màn",
+  "pos": [],
+  "proper": false,
+  "level": 3,
+  "examples": [
+   {
+    "segments": [
+     "手机",
+     "屏幕",
+     "坏",
+     "了"
+    ],
+    "pinyin": "shǒujī píngmù huài le",
+    "vi": "Màn hình điện thoại bị hỏng rồi.",
+    "en": "The phone screen is broken."
+   }
+  ]
+ },
+ {
+  "id": "充电",
+  "hanzi": "充电",
+  "pinyin": "chōngdiàn",
+  "meaning": {
+   "vi": "sạc điện",
+   "en": "to charge (battery)"
+  },
+  "emoji": "🔋",
+  "breakdown": "充 = đầy, nạp đầy; 电 (電) = 雨 (mưa) + 申 (tia chớp) → sấm chớp → điện",
+  "pos": [],
+  "proper": false,
+  "level": 3,
+  "examples": [
+   {
+    "segments": [
+     "我",
+     "要",
+     "给",
+     "手机",
+     "充电"
+    ],
+    "pinyin": "wǒ yào gěi shǒujī chōngdiàn",
+    "vi": "Tôi phải sạc điện thoại.",
+    "en": "I need to charge my phone."
+   }
+  ]
+ },
+ {
+  "id": "信息",
+  "hanzi": "信息",
+  "pinyin": "xìnxī",
+  "meaning": {
+   "vi": "thông tin; tin nhắn",
+   "en": "information; message"
+  },
+  "emoji": "📩",
+  "breakdown": "信 = 亻 (nhân) + 言 (ngôn) → lời người nói, đáng tin; 息 = 自 (mũi) + 心 → hơi thở → tin tức",
+  "pos": [],
+  "proper": false,
+  "level": 3,
+  "examples": [
+   {
+    "segments": [
+     "我",
+     "刚才",
+     "收到",
+     "了",
+     "一",
+     "条",
+     "信息"
+    ],
+    "pinyin": "wǒ gāngcái shōudào le yì tiáo xìnxī",
+    "vi": "Vừa rồi tôi nhận được một tin nhắn.",
+    "en": "I just received a message."
+   }
+  ]
+ },
+ {
+  "id": "打印",
+  "hanzi": "打印",
+  "pinyin": "dǎyìn",
+  "meaning": {
+   "vi": "in (tài liệu)",
+   "en": "to print"
+  },
+  "emoji": "🖨️",
+  "breakdown": "打 = 扌 (thủ) + 丁 → làm, đánh; 印 = 爪 (tay) + 卩 (người quỳ) → ấn xuống, đóng dấu",
+  "pos": [],
+  "proper": false,
+  "level": 3,
+  "examples": [
+   {
+    "segments": [
+     "请",
+     "帮",
+     "我",
+     "打印",
+     "这",
+     "张",
+     "纸"
+    ],
+    "pinyin": "qǐng bāng wǒ dǎyìn zhè zhāng zhǐ",
+    "vi": "Làm ơn in giúp tôi tờ giấy này.",
+    "en": "Please print this sheet of paper for me."
+   }
+  ]
+ },
+ {
+  "id": "机器人",
+  "hanzi": "机器人",
+  "pinyin": "jīqìrén",
+  "meaning": {
+   "vi": "người máy, robot",
+   "en": "robot"
+  },
+  "emoji": "🤖",
+  "breakdown": "机器 = máy móc (机 = 木 + 几; 器 = đồ dùng) + 人 (người) → người máy",
+  "pos": [],
+  "proper": false,
+  "level": 3,
+  "examples": [
+   {
+    "segments": [
+     "机器人",
+     "可以",
+     "帮",
+     "我们",
+     "打扫",
+     "房间"
+    ],
+    "pinyin": "jīqìrén kěyǐ bāng wǒmen dǎsǎo fángjiān",
+    "vi": "Robot có thể giúp chúng ta dọn phòng.",
+    "en": "Robots can help us clean the room."
+   }
+  ]
+ }
+]

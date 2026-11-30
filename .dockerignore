@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+.git
+.github
+*.log
+.env
+packages/content/input
+packages/content/data/raw.json
+packages/content/data/report.md
+# Lưu ý: packages/content/data/full ĐƯỢC đưa vào image nếu có trên máy build
+# (image dùng nội bộ). Muốn image chỉ có dữ liệu mẫu thì thêm dòng: packages/content/data/full

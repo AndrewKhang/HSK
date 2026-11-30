@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+
+# ---- Dữ liệu PRIVATE: nội dung giáo trình 新HSK教程, không đưa lên repo public ----
+packages/content/input/
+packages/content/data/raw.json
+packages/content/data/full/
+packages/content/data/report.md
+# packages/content/data/sample/ được commit để ai clone cũng chạy được

@@ -1,0 +1,19 @@
+/* Bổ sung cho bản React (CSS gốc nằm nguyên trong styles.css) */
+a.btn, a.chip { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+a.lvl { color: var(--ink); }
+.brand { display: inline-flex; align-items: center; gap: 8px; font: 800 22px var(--f-display); color: var(--ink); text-decoration: none; }
+.brand #logo svg { width: 44px; height: auto; display: block; }
+.q .mc svg { width: 100%; height: auto; }
+.pr a { display: block; border-radius: 20px; border: 2px solid var(--c-d); background: var(--c); padding: 14px; color: var(--ink); text-decoration: none; font: 700 16px var(--f-body); box-shadow: 0 5px 0 var(--c-d); transition: transform .12s; }
+.pr a:hover { transform: translateY(-3px); }
+.match button[disabled]:not(.done) { cursor: default; }
+table.card th, table.card td { padding: 8px 10px; }
+.item b.zh { font-family: ui-monospace, monospace; }
+/* ô mật khẩu cùng kiểu với ô chữ (CSS gốc chỉ có input[type=text]) */
+input[type=password] { width: 100%; border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; font: 600 18px var(--f-body); background: var(--surface); color: var(--ink); }
+a.prow, a.lvl { text-decoration: none; }
+/* trang chủ: mục chưa có (AI, thêm từ) */
+.soon-tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; font: 700 11px var(--f-body); background: var(--surface); border: 1.5px solid var(--line); color: var(--muted, #8a7f99); vertical-align: middle; }
+.btn[disabled] { opacity: .55; cursor: not-allowed; transform: none; }
+.soon-card { opacity: .6; cursor: not-allowed; }
+.hero .row { flex-wrap: wrap; }

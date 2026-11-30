@@ -1,0 +1,29 @@
+{
+  "name": "meow-meow",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "content": "npm run build -w @meow/content",
+    "test": "npm run test:core && npm run test:api",
+    "typecheck": "tsc -p packages/core && tsc -p apps/api && tsc -p apps/web",
+    "build": "npm run build -w @meow/web",
+    "check": "npm run typecheck && npm test && npm run build",
+    "test:core": "npm test -w @meow/core",
+    "test:api": "npm test -w @meow/api",
+    "dev:api": "npm run dev -w @meow/api",
+    "dev:web": "npm run dev -w @meow/web",
+    "start": "npm start -w @meow/api"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

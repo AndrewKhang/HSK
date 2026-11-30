@@ -1,0 +1,357 @@
+[
+ {
+  "level": 2,
+  "name": "HSK 2",
+  "units": [
+   {
+    "id": "2-1",
+    "level": 2,
+    "order": 1,
+    "kind": "lesson",
+    "title": {
+     "vi": "Trường học & học tập",
+     "en": "School & Study"
+    },
+    "icon": "🏫",
+    "wordIds": [
+     "教室",
+     "同学",
+     "作业",
+     "考试",
+     "问题",
+     "准备",
+     "帮助",
+     "懂",
+     "开始",
+     "回答",
+     "练习",
+     "复习"
+    ],
+    "grammar": [
+     {
+      "pattern": "先……再……",
+      "explain": {
+       "vi": "Diễn tả thứ tự hai việc: làm việc thứ nhất trước, rồi mới làm việc thứ hai.",
+       "en": "Shows the order of two actions: first do A, then do B."
+      },
+      "examples": [
+       {
+        "segments": [
+         "我们",
+         "先",
+         "复习",
+         "再",
+         "考试"
+        ],
+        "pinyin": "wǒmen xiān fùxí zài kǎoshì",
+        "vi": "Chúng ta ôn bài trước rồi mới thi.",
+        "en": "We review first, then take the exam."
+       },
+       {
+        "segments": [
+         "我",
+         "先",
+         "做",
+         "作业",
+         "再",
+         "看",
+         "电视"
+        ],
+        "pinyin": "wǒ xiān zuò zuòyè zài kàn diànshì",
+        "vi": "Tôi làm bài tập trước rồi mới xem tivi.",
+        "en": "I do my homework first, then watch TV."
+       }
+      ]
+     },
+     {
+      "pattern": "Động từ + 完 (làm xong)",
+      "explain": {
+       "vi": "完 đặt sau động từ để nói việc đã làm xong. Tân ngữ đứng sau 完.",
+       "en": "完 after a verb shows the action is finished. The object comes after 完."
+      },
+      "examples": [
+       {
+        "segments": [
+         "作业",
+         "做",
+         "完",
+         "了"
+        ],
+        "pinyin": "zuòyè zuò wán le",
+        "vi": "Bài tập làm xong rồi.",
+        "en": "The homework is done."
+       },
+       {
+        "segments": [
+         "你",
+         "看",
+         "完",
+         "这",
+         "本",
+         "书",
+         "了",
+         "吗"
+        ],
+        "pinyin": "nǐ kàn wán zhè běn shū le ma",
+        "vi": "Bạn đọc xong cuốn sách này chưa?",
+        "en": "Have you finished reading this book?"
+       }
+      ]
+     }
+    ],
+    "errors": [
+     {
+      "wrong": "我做作业完了",
+      "right": "我做完作业了",
+      "explainVi": "完 phải đứng ngay sau động từ (做完), rồi mới đến tân ngữ."
+     },
+     {
+      "wrong": "我们先复习考试",
+      "right": "我们先复习，再考试",
+      "explainVi": "Cấu trúc 先……再…… cần có cả 再 trước việc thứ hai."
+     },
+     {
+      "wrong": "请回答我问题",
+      "right": "请回答我的问题",
+      "explainVi": "Giữa 我 và 问题 cần có 的 để chỉ sở hữu."
+     }
+    ],
+    "dialogue": null
+   },
+   {
+    "id": "2-2",
+    "level": 2,
+    "order": 2,
+    "kind": "lesson",
+    "title": {
+     "vi": "Giao thông & du lịch",
+     "en": "Transport & Travel"
+    },
+    "icon": "🚌",
+    "wordIds": [
+     "公共汽车",
+     "飞机",
+     "地铁",
+     "出租车",
+     "自行车",
+     "火车站",
+     "机场",
+     "旅游",
+     "票",
+     "骑",
+     "路",
+     "迟到"
+    ],
+    "grammar": [
+     {
+      "pattern": "A + 离 + B + adj",
+      "explain": {
+       "vi": "离 nói về khoảng cách giữa hai nơi: A cách B xa hay gần.",
+       "en": "离 expresses the distance between two places: A is far/near from B."
+      },
+      "examples": [
+       {
+        "segments": [
+         "学校",
+         "离",
+         "我家",
+         "很",
+         "近"
+        ],
+        "pinyin": "xuéxiào lí wǒjiā hěn jìn",
+        "vi": "Trường cách nhà tôi rất gần.",
+        "en": "The school is very close to my home."
+       },
+       {
+        "segments": [
+         "机场",
+         "离",
+         "这儿",
+         "很",
+         "远"
+        ],
+        "pinyin": "jīchǎng lí zhèr hěn yuǎn",
+        "vi": "Sân bay cách đây rất xa.",
+        "en": "The airport is very far from here."
+       }
+      ]
+     },
+     {
+      "pattern": "快要……了",
+      "explain": {
+       "vi": "Diễn tả việc sắp xảy ra: 'sắp ... rồi'. Không dùng với từ chỉ thời gian cụ thể.",
+       "en": "Means 'about to ...'. Not used with a specific time word."
+      },
+      "examples": [
+       {
+        "segments": [
+         "火车",
+         "快",
+         "要",
+         "开",
+         "了"
+        ],
+        "pinyin": "huǒchē kuài yào kāi le",
+        "vi": "Tàu sắp chạy rồi.",
+        "en": "The train is about to leave."
+       },
+       {
+        "segments": [
+         "飞机",
+         "快",
+         "要",
+         "起飞",
+         "了"
+        ],
+        "pinyin": "fēijī kuài yào qǐfēi le",
+        "vi": "Máy bay sắp cất cánh rồi.",
+        "en": "The plane is about to take off."
+       }
+      ]
+     }
+    ],
+    "errors": [
+     {
+      "wrong": "我家离学校是很近",
+      "right": "我家离学校很近",
+      "explainVi": "Câu có vị ngữ là tính từ thì không dùng 是 trước tính từ."
+     },
+     {
+      "wrong": "我去坐公共汽车学校",
+      "right": "我坐公共汽车去学校",
+      "explainVi": "Phương tiện (坐……) đặt trước động từ 去, rồi mới đến nơi đến."
+     },
+     {
+      "wrong": "火车快要明天开了",
+      "right": "火车明天就要开了",
+      "explainVi": "快要 không đi với từ chỉ thời gian cụ thể; dùng 就要 khi có thời gian."
+     }
+    ],
+    "dialogue": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "name": "HSK 3",
+  "units": [
+   {
+    "id": "3-5",
+    "level": 3,
+    "order": 1,
+    "kind": "lesson",
+    "title": {
+     "vi": "Công nghệ & Internet",
+     "en": "Technology & Internet"
+    },
+    "icon": "💻",
+    "wordIds": [
+     "网站",
+     "网络",
+     "软件",
+     "密码",
+     "下载",
+     "聊天",
+     "视频",
+     "屏幕",
+     "充电",
+     "信息",
+     "打印",
+     "机器人"
+    ],
+    "grammar": [
+     {
+      "pattern": "被 + (người) + V + thành phần khác",
+      "explain": {
+       "vi": "Câu bị động: Tân ngữ/Vật bị tác động + 被 + người thực hiện + động từ + kết quả/了. Hay dùng khi sự việc không như ý.",
+       "en": "Passive: Receiver + 被 + (doer) + verb + result/了. Often used for something unpleasant happening."
+      },
+      "examples": [
+       {
+        "segments": [
+         "我",
+         "的",
+         "手机",
+         "被",
+         "弟弟",
+         "弄",
+         "坏",
+         "了"
+        ],
+        "pinyin": "wǒ de shǒujī bèi dìdi nòng huài le",
+        "vi": "Điện thoại của tôi bị em trai làm hỏng rồi.",
+        "en": "My phone was broken by my younger brother."
+       },
+       {
+        "segments": [
+         "他",
+         "被",
+         "老师",
+         "批评",
+         "了"
+        ],
+        "pinyin": "tā bèi lǎoshī pīpíng le",
+        "vi": "Anh ấy bị thầy giáo phê bình rồi.",
+        "en": "He was criticized by the teacher."
+       }
+      ]
+     },
+     {
+      "pattern": "Kết quả bổ ngữ: V + 完 / 好 / 到 / 懂",
+      "explain": {
+       "vi": "Thêm 完, 好, 到, 懂... sau động từ để nói rõ kết quả của hành động. Phủ định dùng 没(有) và không thêm 了.",
+       "en": "Add 完, 好, 到, 懂 etc. after a verb to show the result of the action. Negate with 没(有), without 了."
+      },
+      "examples": [
+       {
+        "segments": [
+         "作业",
+         "我",
+         "已经",
+         "写",
+         "完",
+         "了"
+        ],
+        "pinyin": "zuòyè wǒ yǐjīng xiě wán le",
+        "vi": "Bài tập tôi đã viết xong rồi.",
+        "en": "I have already finished writing the homework."
+       },
+       {
+        "segments": [
+         "我",
+         "没",
+         "听",
+         "懂",
+         "老师",
+         "的",
+         "话"
+        ],
+        "pinyin": "wǒ méi tīng dǒng lǎoshī de huà",
+        "vi": "Tôi không nghe hiểu lời thầy giáo.",
+        "en": "I didn't understand what the teacher said."
+       }
+      ]
+     }
+    ],
+    "errors": [
+     {
+      "wrong": "我的手机被偷了他。",
+      "right": "我的手机被他偷了。",
+      "explainVi": "Người thực hiện phải đứng ngay sau 被 và trước động từ."
+     },
+     {
+      "wrong": "我没写完了作业。",
+      "right": "我没写完作业。",
+      "explainVi": "Phủ định kết quả bổ ngữ dùng 没, không thêm 了."
+     },
+     {
+      "wrong": "手机被弟弟坏了。",
+      "right": "手机被弟弟弄坏了。",
+      "explainVi": "Sau 被 cần một động từ chỉ hành động (như 弄), không dùng trực tiếp tính từ 坏."
+     }
+    ],
+    "dialogue": null
+   }
+  ]
+ }
+]
