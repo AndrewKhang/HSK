@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { PROMPTS, percent, passed, starScope, type Question, type AttemptInput, type Stars } from '@meow/core';
 import { useLang } from '../lib/i18n';
 import { useProgress, starStr } from '../lib/progress';
-import { ApiError } from '../lib/api';
+import { errorText } from '../lib/errors';
 import { Cat, type Mood } from './Cat';
 import { QuestionView } from './questions';
 
@@ -19,7 +19,7 @@ type Props = { title: string; questions: Question[]; backTo: string; attempt: At
 type Saved =
   | { state: 'saving' }
   | { state: 'saved'; xp: number; stars: Stars | null; improved: boolean }
-  | { state: 'error'; message: string };
+  | { state: 'error'; error: unknown };
 
 function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -52,7 +52,7 @@ export function QuizRunner({ title, questions, backTo, attempt, onRetry }: Props
     setSaved({ state: 'saving' });
     recordAttempt({ ...attempt, correct: score, total: questions.length } as AttemptInput)
       .then((r) => setSaved({ state: 'saved', xp: r.gained.xp, stars: r.gained.stars, improved: (r.gained.stars ?? 0) > bestBefore.current }))
-      .catch((e) => setSaved({ state: 'error', message: e instanceof ApiError ? e.message : String(e) }));
+      .catch((e) => setSaved({ state: 'error', error: e }));;
   };
 
   useEffect(() => {
@@ -81,6 +81,7 @@ export function QuizRunner({ title, questions, backTo, attempt, onRetry }: Props
 
   if (finished) {
     const p = percent(score, questions.length);
+    const { t, lang } = useLang();
     return (
       <div className="card res">
         <div style={{ width: 130, margin: '0 auto' }}><Cat mood={passed(p) ? 'happy' : 'sad'} /></div>
@@ -97,7 +98,7 @@ export function QuizRunner({ title, questions, backTo, attempt, onRetry }: Props
           <p><b>+{saved.xp} XP</b></p>
         </>)}
         {saved.state === 'error' && (
-          <p className="fb bad">{t('Chưa lưu được kết quả', 'Could not save your result')}: {saved.message}{' '}
+          <p className="fb bad">{t('Lưu kết quả thất bại:', 'Failed to save:')} {errorText(saved.error, lang)} <br />
             <button className="btn sm" onClick={save}>{t('Thử lại', 'Retry')}</button></p>
         )}
         <p className="note">{passed(p) ? t('Giỏi lắm! Meow tự hào về bạn.', 'Great job! Meow is proud of you.') : t('Ôn lại một chút rồi thử lần nữa nhé!', 'Review a bit and try again!')}</p>

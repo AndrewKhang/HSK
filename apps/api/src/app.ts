@@ -14,6 +14,7 @@ import { authRoutes } from './routes/auth.ts';
 import { contentRoutes } from './routes/content.ts';
 import { progressRoutes } from './routes/progress.ts';
 import { adminRoutes } from './routes/admin.ts';
+import { customRoutes } from './routes/custom.ts';
 
 export type AppOptions = {
   db: Db;
@@ -69,7 +70,8 @@ export async function buildApp(o: AppOptions) {
   contentRoutes(app, o.db);
   progressRoutes(app, o.db);
   adminRoutes(app, o.db);
-
+  customRoutes(app, o.db);
+  
   // Giao diện web (SPA): file tĩnh + mọi đường dẫn khác /api trả index.html
   if (o.webDist && fs.existsSync(o.webDist)) {
     await app.register(staticFiles, { root: o.webDist, wildcard: false, maxAge: '1h' });

@@ -5,6 +5,7 @@ import { api, type Invite } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useLang } from '../lib/i18n';
 import { Loading, LoadError } from '../components/Status';
+import { errorText } from '../lib/errors';
 
 const fmt = (d: string | null, lang: string) => (d ? new Date(d).toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-GB') : '—');
 
@@ -54,7 +55,7 @@ export function AdminPage() {
             <option value="1">1 {t('ngày', 'day')}</option><option value="7">7 {t('ngày', 'days')}</option><option value="30">30 {t('ngày', 'days')}</option><option value="">{t('Không hết hạn', 'Never')}</option></select></label>
           <div className="full"><button className="btn" disabled={create.isPending}>+ {t('Tạo mã', 'Create')}</button></div>
         </form>
-        {create.isError && <p className="fb bad">{(create.error as Error).message}</p>}
+        {create.isError && <p className="fb bad">{errorText(create.error, lang)}</p>}
       </section>
 
       <section style={{ marginBottom: 18 }}>

@@ -19,7 +19,7 @@ let app: Awaited<ReturnType<typeof buildApp>>;
 /** Client giả lập trình duyệt: tự giữ cookie giữa các request. */
 function client() {
   let cookie = '';
-  const req = async (method: 'GET' | 'POST' | 'DELETE', url: string, payload?: object, headers: Record<string, string> = {}) => {
+    const req = async (method: 'GET' | 'POST' | 'PUT' | 'DELETE', url: string, payload?: object, headers: Record<string, string> = {}) => {
     const res = await app.inject({ method, url, payload, headers: { ...(cookie ? { cookie } : {}), ...headers } });
     const set = res.headers['set-cookie'];
     if (set) cookie = String(Array.isArray(set) ? set[0] : set).split(';')[0];
@@ -108,12 +108,11 @@ describe('đăng ký / đăng nhập', () => {
     const r = await member.req('POST', '/api/auth/register', { code: memberCode, username: 'em', displayName: 'Em', password: 'meowmeow2' });
     expect(r.body.user.role).toBe('user');
   });
-  it('đăng nhập: sai mật khẩu và sai tên trả cùng một lỗi', async () => {
+  it('đăng nhập: báo riêng "không có tài khoản" và "sai mật khẩu"', async () => {
     const a = await client().req('POST', '/api/auth/login', { username: 'em', password: 'sai-mat-khau' });
     const b = await client().req('POST', '/api/auth/login', { username: 'khong-co', password: 'sai-mat-khau' });
-    expect(a.status).toBe(401);
-    expect(b.status).toBe(401);
-    expect(a.body.message).toBe(b.body.message);
+    expect([a.status, a.body.error]).toEqual([401, 'wrong_password']);
+    expect([b.status, b.body.error]).toEqual([401, 'user_not_found']);
     expect((await client().req('POST', '/api/auth/login', { username: 'EM', password: 'meowmeow2' })).status).toBe(200);
   });
   it('đăng xuất → session cũ hết hiệu lực', async () => {
@@ -203,5 +202,54 @@ describe('admin', () => {
     expect((await admin.req('DELETE', `/api/admin/invites/${memberCode}`)).status).toBe(404);
     const fresh = (await admin.req('POST', '/api/admin/invites', {})).body.code;
     expect((await admin.req('DELETE', `/api/admin/invites/${fresh}`)).status).toBe(204);
+  });
+});
+describe('thêm từ của bạn', () => {
+  const cat = (id = 'x') => ({
+    kind: 'word', level: 2, unitId: '2-1',
+    data: { hanzi: '猫', pinyin: 'māo', meaning: { vi: 'mèo', en: 'cat' }, emoji: '🐱', breakdown: '犭+苗', example: { segments: ['我的', '猫', '很可爱'], pinyin: 'wǒ de māo hěn kěài', vi: 'Mèo của tôi rất dễ thương ' + id, en: '' } },
+  });
+  let catId = 0;
+
+  it('thêm từ vào một bài có sẵn → xuất hiện trong danh sách của mình', async () => {
+    const r = await member.req('POST', '/api/my/items', cat());
+    expect(r.status).toBe(201);
+    catId = r.body.id;
+    expect((await member.req('GET', '/api/my/items')).body).toHaveLength(1);
+  });
+  it('từ chối: bài không thuộc cấp đã chọn, câu ví dụ không chứa từ, chưa đăng nhập', async () => {
+    expect((await member.req('POST', '/api/my/items', { ...cat(), level: 3 })).body.error).toBe('invalid_unit');
+    const bad = cat();
+    bad.data.example.segments = ['我喜欢狗'];
+    const r = await member.req('POST', '/api/my/items', bad);
+    expect(r.status).toBe(400);
+    expect(r.body.issues[0].path).toBe('data.example');
+    expect((await client().req('POST', '/api/my/items', cat())).status).toBe(401);
+  });
+  it('người khác không thấy, không sửa, không xóa được', async () => {
+    expect((await admin.req('GET', '/api/my/items')).body).toEqual([]);
+    expect((await admin.req('PUT', `/api/my/items/${catId}`, cat('hack'))).status).toBe(404);
+    expect((await admin.req('DELETE', `/api/my/items/${catId}`)).status).toBe(404);
+  });
+  it('sửa được nội dung của mình', async () => {
+    const r = await member.req('PUT', `/api/my/items/${catId}`, { ...cat('v2'), unitId: null });
+    expect(r.body).toMatchObject({ unitId: null, data: { example: { vi: 'Mèo của tôi rất dễ thương v2' } } });
+  });
+  it('nhập hàng loạt: tất cả hoặc không gì cả', async () => {
+    const w = (h: string) => ({ hanzi: h, pinyin: 'x', meaning: { vi: 'a', en: 'a' }, emoji: '', breakdown: '', example: { segments: ['我有', h], pinyin: '', vi: '', en: '' } });
+    const bad = await member.req('POST', '/api/my/items/bulk', { level: 2, unitId: null, words: [w('狗'), { ...w('鱼'), example: { segments: ['没有'], pinyin: '', vi: '', en: '' } }] });
+    expect(bad.status).toBe(400);
+    expect((await member.req('GET', '/api/my/items')).body).toHaveLength(1);
+    expect((await member.req('POST', '/api/my/items/bulk', { level: 2, unitId: null, words: [w('狗'), w('鱼')] })).body).toHaveLength(2);
+  });
+  it('luyện tập bài "⭐ Từ của tôi": lưu được khi có nội dung, 404 nếu chưa có gì', async () => {
+    const r = await member.req('POST', '/api/progress/attempts', { mode: 'practice', unitId: '2-my', kind: 'fill', correct: 2, total: 3 });
+    expect(r.body.progress.practiced['2-my']).toEqual({ fill: true });
+    expect((await member.req('POST', '/api/progress/attempts', { mode: 'unit-test', unitId: '3-my', correct: 1, total: 1 })).status).toBe(404);
+    expect((await admin.req('POST', '/api/progress/attempts', { mode: 'practice', unitId: '2-my', kind: 'fill', correct: 1, total: 1 })).status).toBe(404);
+  });
+  it('xóa', async () => {
+    expect((await member.req('DELETE', `/api/my/items/${catId}`)).status).toBe(204);
+    expect((await member.req('DELETE', `/api/my/items/${catId}`)).status).toBe(404);
   });
 });

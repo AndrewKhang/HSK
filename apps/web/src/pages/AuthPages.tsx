@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react
 import { useLang } from '../lib/i18n';
 import { useAuth } from '../lib/auth';
 import { api, ApiError } from '../lib/api';
+import { errorText, fieldText, FIELD_OF_CODE } from '../lib/errors';
 import { Cat } from '../components/Cat';
 
 function AuthCard({ title, children }: { title: string; children: ReactNode }) {
@@ -26,13 +27,15 @@ function Field({ label, error, ...input }: { label: string; error?: string } & R
 }
 
 /** Lỗi theo từng trường từ API (issues[].path) + lỗi chung. */
+/** Lưu lỗi gốc, dịch lúc render → đổi ngôn ngữ là thông báo đổi theo. */
 function useFormErrors() {
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const fromError = (e: unknown) => {
-    if (e instanceof ApiError && e.issues?.length) setErrors(Object.fromEntries(e.issues.map((i) => [i.path, i.message])));
-    else setErrors({ _: e instanceof Error ? e.message : String(e) });
-  };
-  return { errors, clear: () => setErrors({}), fromError };
+  const { lang } = useLang();
+  const [error, setError] = useState<unknown>(null);
+  const issues = error instanceof ApiError ? error.issues ?? [] : [];
+  const errors: Record<string, string> = Object.fromEntries(issues.map((i) => [i.path, fieldText(i.path, i.message, lang)]));
+  const field = error instanceof ApiError ? FIELD_OF_CODE[error.code] : undefined;
+  if (error && !issues.length) errors[field ?? '_'] = errorText(error, lang); // có ô tương ứng thì hiện dưới ô đó
+  return { errors, clear: () => setError(null), fromError: setError };
 }
 
 export function LoginPage() {
@@ -63,7 +66,7 @@ export function LoginPage() {
         <button className="btn" style={{ width: '100%' }} disabled={busy}>{busy ? '…' : t('Đăng nhập', 'Log in')}</button>
       </form>
       <p className="note" style={{ textAlign: 'center' }}>
-        {t('Chưa có tài khoản? Xin mã mời từ admin rồi', "No account? Ask an admin for an invite code, then")}{' '}
+        {t('Chưa có tài khoản? Xin mã mời từ admin rồi', "Haven't got an account yet? Ask an admin for an invite code, then")}{' '}
         <Link to="/register">{t('đăng ký', 'sign up')}</Link>.
       </p>
     </AuthCard>

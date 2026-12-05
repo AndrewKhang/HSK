@@ -16,6 +16,8 @@ import { ProgressPage } from './pages/ProgressPage';
 import { LoginPage, RegisterPage } from './pages/AuthPages';
 import { AdminPage } from './pages/AdminPage';
 import { NotFound } from './pages/NotFound';
+import { AddPage } from './pages/AddPage';
+
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -53,6 +55,7 @@ const router = createBrowserRouter([
       { path: '/final', element: <FinalTestPage /> },
       { path: '/progress', element: <ProgressPage /> },
       { path: '/admin', element: <AdminPage /> },
+      { path: '/add', element: <AddPage /> },
       { path: '*', element: <NotFound /> },
     ],
   },

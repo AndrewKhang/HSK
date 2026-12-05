@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useQueries } from '@tanstack/react-query';
 import { practiceSet, unitTest, levelTest,finalTest, PRACTICE_KINDS, type PracticeKind, type LessonData } from '@meow/core';
 import type { TextbookLesson } from '@meow/content';
-import { useUnit, useLevelData, unitName, useCatalog, } from '../lib/content';
+import { useUnit, useLevelData, useCatalog, useMyItems, mergeLevel, unitName } from '../lib/content';
 import { useLang } from '../lib/i18n';
 import { QuizRunner } from '../components/QuizRunner';
 import { Loading, LoadError } from '../components/Status';
@@ -68,18 +68,19 @@ export function LevelTestPage() {
       backTo={`/hsk/${n}`} onRetry={retry} attempt={{ mode: 'level-test', level: n }} />
   );
 }
-/** Bài test tổng: cần dữ liệu đầy đủ của mọi cấp (dùng chung cache với bài kiểm tra cấp độ). */
+/** Bài test tổng: cần dữ liệu đầy đủ của mọi cấp (dùng chung cache với bài kiểm tra cấp độ) + nội dung riêng. */
 export function FinalTestPage() {
   const { t } = useLang();
   const [round, retry] = useRound();
   const cat = useCatalog();
+  const items = useMyItems();
   const nums = cat.data?.levels.map((l) => l.level) ?? [];
   const lv = useQueries({
     queries: nums.map((n) => ({ queryKey: ['level', n], queryFn: () => api.level(n), staleTime: Infinity })),
   });
-  const ready = cat.isSuccess && lv.every((q) => q.isSuccess);
-  const qs = useMemo(() => (ready ? finalTest(lv.map((q) => q.data!)) : []), [ready, round]); // eslint-disable-line react-hooks/exhaustive-deps
-  const err = cat.error ?? lv.find((q) => q.isError)?.error;
+  const ready = !cat.isPending && !cat.isError && items.isSuccess && lv.every((q) => q.isSuccess);
+  const qs = useMemo(() => (ready ? finalTest(lv.map((q) => mergeLevel(q.data!, items.data!))) : []), [ready, round]); // eslint-disable-line react-hooks/exhaustive-deps
+  const err = cat.error ?? items.error ?? lv.find((q) => q.isError)?.error;
   if (err) return <LoadError error={err} retry={() => { cat.refetch(); lv.forEach((q) => q.refetch()); }} />;
   if (!ready) return <Loading />;
   return (

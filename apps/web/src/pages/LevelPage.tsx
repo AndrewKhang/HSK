@@ -42,6 +42,19 @@ export function LevelPage() {
         <h3 className="sub">🧺 {t('Ôn theo chủ đề', 'Review by topic')}</h3>
         <div className="grid">{topics.map((u, i) => card(u, i + lessons.length))}</div>
       </>)}
+            <h3 className="sub">⭐ {t('Từ của tôi', 'My words')}</h3>
+      {lv.mine ? (
+        <div className="grid">
+          <Link to={`/unit/${lv.mine.id}`} className="lvl c-yellow">
+            <div style={{ fontSize: 34 }}>⭐</div>
+            <h3>{t('Từ của tôi', 'My words')}</h3>
+            <small>{lv.mine.wordIds.length} {t('từ', 'words')} · <span className="stars">{starStr(progress.stars[lv.mine.id])}</span></small>
+          </Link>
+        </div>
+      ) : (
+        <p className="note">{t('Bạn có thể tự thêm từ vào cấp này.', 'You can add your own words to this level.')}{' '}
+          <Link to={`/add?level=${lv.level}`}>✍️ {t('Thêm từ của bạn', 'Add your words')}</Link></p>
+      )}
     </>
   );
 }

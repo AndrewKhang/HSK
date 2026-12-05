@@ -3,7 +3,7 @@
 // Nội dung học: khóa quan hệ + cột JSONB cho phần lồng nhau (ngữ pháp, hội thoại...) —
 // đủ để truy vấn/tham chiếu, không phải tách 20 bảng cho dữ liệu chỉ đọc.
 // Tiến độ: bảng quan hệ thuần, mỗi hành động là một dòng → không ghi đè lẫn nhau giữa các thiết bị.
-
+import type { CustomWordData, CustomGrammarData } from '@meow/core';
 import { sql } from 'drizzle-orm';
 import {
   pgTable, pgEnum, text, integer, smallint, boolean, jsonb, timestamp, serial, primaryKey, index, check,
@@ -104,7 +104,7 @@ export const wordSeen = pgTable('word_seen', {
 
 export const practiceDone = pgTable('practice_done', {
   userId: integer('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
-  unitId: text('unit_id').notNull().references(() => units.id),
+   unitId: text('unit_id').notNull(),
   kind: text('kind').notNull(),
   times: integer('times').notNull().default(1),
   lastAt: timestamp('last_at', { withTimezone: true }).notNull().defaultNow(),
@@ -117,6 +117,19 @@ export const bestStars = pgTable('best_stars', {
   stars: smallint('stars').notNull(),
   at: timestamp('at', { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [primaryKey({ columns: [t.userId, t.scope] }), check('stars_range', sql`${t.stars} between 0 and 3`)]);
+
+/** Từ vựng / ngữ pháp do từng người tự thêm ("Thêm từ của bạn"). Riêng tư theo tài khoản.
+ *  unit_id null = bài riêng "⭐ Từ của tôi" của cấp đó. data đã được validate bằng schema của @meow/core. */
+export const customItems = pgTable('custom_items', {
+  id: serial('id').primaryKey(),
+  userId: integer('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  kind: text('kind').$type<'word' | 'grammar'>().notNull(),
+  level: integer('level').notNull().references(() => levels.level),
+  unitId: text('unit_id').references(() => units.id),
+  data: jsonb('data').$type<CustomWordData | CustomGrammarData>().notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index('custom_items_user_idx').on(t.userId, t.id)]);
 
 /** Lịch sử làm bài — nền cho thống kê, SRS, AI cá nhân hóa ở các bước sau. */
 export const attempts = pgTable('attempts', {

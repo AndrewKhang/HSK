@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { eq, and, isNull, or, gt, sql } from 'drizzle-orm';
 import type { Db } from '../db/client.ts';
 import { users, invites } from '../db/schema.ts';
-import { hashPassword, verifyPassword, dummyVerify, createSession, deleteSession, SESSION_COOKIE } from '../lib/auth.ts';
+import { hashPassword, verifyPassword, createSession, deleteSession, SESSION_COOKIE } from '../lib/auth.ts';
 import { parse, requireUser, HttpError, noContent } from '../lib/http.ts';
 
 const Username = z.string().trim().toLowerCase().regex(/^[a-z0-9_.-]{2,30}$/, 'Tên đăng nhập 2–30 ký tự: chữ thường, số, . _ -');
@@ -55,9 +55,11 @@ export function authRoutes(app: FastifyInstance, db: Db, cookieSecure: boolean) 
 
   app.post('/api/auth/login', LIMITED, async (req, reply) => {
     const body = parse(Login, req.body);
-    const [u] = await db.select().from(users).where(eq(users.username, body.username));
-    const ok = u ? await verifyPassword(body.password, u.passwordHash) : await dummyVerify(body.password);
-    if (!u || !ok) throw new HttpError(401, 'Sai tên đăng nhập hoặc mật khẩu', 'bad_credentials');
+       const [u] = await db.select().from(users).where(eq(users.username, body.username));
+    // Báo rõ "không có tài khoản" / "sai mật khẩu" cho đỡ bối rối. Đánh đổi: người ngoài dò được tên nào tồn tại —
+    // chấp nhận được vì web nội bộ, đăng ký bằng mã mời, và vẫn giới hạn 10 lần thử/phút (LIMITED).
+    if (!u) throw new HttpError(401, 'Không có tài khoản với tên đăng nhập này', 'user_not_found');
+    if (!(await verifyPassword(body.password, u.passwordHash))) throw new HttpError(401, 'Sai mật khẩu', 'wrong_password');
     await db.update(users).set({ lastSeenAt: new Date() }).where(eq(users.id, u.id));
     const s = await createSession(db, u.id);
     setCookie(reply, s.token, s.expiresAt);

@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import type { TextbookLesson } from '@meow/content';
-import { availablePractice, plain, type LessonData, type Word } from '@meow/core';
+import { availablePractice, plain, isCustomWordId, isMyUnit, type LessonData, type Word } from '@meow/core';
 import { useUnit, colorOf, unitName, LEVEL_COLOR } from '../lib/content';
 import { Loading, LoadError } from '../components/Status';
 import { useLang } from '../lib/i18n';
@@ -129,7 +129,9 @@ function UnitView({ u, tb }: { u: LessonData; tb: TextbookLesson | null }) {
   const practice = useMemo(() => availablePractice(u, { textbook: tb ?? undefined }), [u, tb]);
 
   // Mở tab "Học từ" = đã xem các từ trong bài (giống bản gốc). Chờ tải tiến độ xong để không gửi thừa.
-  useEffect(() => { if (ready && tab === 'learn') markLearned(u.words.map((w) => w.id)); }, [u, tab, ready, markLearned]);
+    useEffect(() => {
+    if (ready && tab === 'learn') markLearned(u.words.filter((w) => !isCustomWordId(w.id)).map((w) => w.id)); // từ riêng không tính vào "đã học"
+    }, [u, tab, ready, markLearned]);
 
   const color = LEVEL_COLOR[u.level] ?? 'purple';
   const tabs: [Tab, string, string][] = [
@@ -153,7 +155,11 @@ function UnitView({ u, tb }: { u: LessonData; tb: TextbookLesson | null }) {
             onClick={() => setParams({ tab: k }, { replace: true })}>{ic} {label}</button>
         ))}
       </nav>
-
+      {tab === 'learn' && (
+        <p style={{ margin: '0 0 12px' }}>
+          <Link className="chip" to={isMyUnit(u.id) ? `/add?level=${u.level}` : `/add?level=${u.level}&unit=${u.id}`}>✍️ {t('Thêm từ vào bài này', 'Add a word to this unit')}</Link>
+        </p>
+      )}
       {tab === 'learn' && <div className="words">{u.words.map((w, i) => <WordCard key={w.id} w={w} color={i % 2 ? color : colorOf(i)} />)}</div>}
       {tab === 'grammar' && <Grammar u={u} tb={tb} />}
       {tab === 'dialogue' && <Dialogue u={u} />}

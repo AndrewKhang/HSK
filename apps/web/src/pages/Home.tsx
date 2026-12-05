@@ -50,11 +50,11 @@ export function Home() {
             'Chào bạn! Mình là Meow, mèo cam sẽ cùng bạn học tiếng Trung từ con số 0, theo lộ trình HSK 3.0. Mỗi ngày một chút, vui là chính!',
             'Hi! I am Meow, an orange cat who will learn Chinese with you from zero, following HSK 3.0. A little each day, and fun first!',
           )}</p>
-          <div className="row">
-            <Link className="btn" to={nextUnit(cat.data, progress.stars)}>🐾 {t('Bắt đầu học', 'Start learning')}</Link>
-            <button className="btn alt" disabled title={t('Tính năng AI đang được làm', 'AI coming soon')}>🤖 {t('Luyện nói chuyện với AI', 'Chat practice with AI')} <Soon /></button>
-            <Link className="btn alt" to="/progress">📊 {t('Tiến độ của tôi', 'My progress')}</Link>
-            <button className="btn alt" disabled title={t('Đang được làm', 'Coming soon')}>✍️ {t('Thêm từ của bạn', 'Add your words')} <Soon /></button>
+          <div className="hero-actions">
+            <Link className="btn alt" to={nextUnit(cat.data, progress.stars)}><span className="ic">🐾</span> {t('Bắt đầu học', 'Start learning')}</Link>
+            <Link className="btn alt" to="/progress"><span className="ic">📊</span> {t('Tiến độ của tôi', 'My progress')}</Link>
+            <button className="btn alt" disabled title={t('Tính năng AI đang được làm', 'AI coming soon')}><span className="ic">🤖</span> {t('Luyện nói chuyện với AI', 'Chat practice with AI')} <Soon /></button>
+            <Link className="btn alt" to="/add"><span className="ic">✍️</span> {t('Thêm từ của bạn', 'Add your words')}</Link>
           </div>
           <p className="note" style={{ margin: '12px 0 0' }}>
             ⭐ {progress.xp} XP · {t('Hoàn thành', 'Done')} {done}/{units.length} {t('bài', 'units')}

@@ -2,6 +2,7 @@ import { useLang } from '../lib/i18n';
 import { ApiError } from '../lib/api';
 import { Cat } from './Cat';
 import { NotFound } from '../pages/NotFound';
+import { errorText } from '../lib/errors';
 
 export function Loading() {
   const { t } = useLang();
@@ -14,12 +15,12 @@ export function Loading() {
 }
 
 export function LoadError({ error, retry }: { error: unknown; retry?: () => void }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   if (error instanceof ApiError && error.status === 404) return <NotFound />;
   return (
     <div className="card res">
       <div style={{ width: 90, margin: '0 auto' }}><Cat mood="sad" /></div>
-      <p>{error instanceof Error ? error.message : t('Có lỗi xảy ra', 'Something went wrong')}</p>
+      <p>{errorText(error, lang)}</p>
       {retry && <button className="btn" onClick={retry}>↻ {t('Thử lại', 'Retry')}</button>}
     </div>
   );

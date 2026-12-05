@@ -1,7 +1,7 @@
 // Gọi API backend. Cookie session đi kèm tự động (cùng domain).
 
 import type { I18n, TextbookLesson } from '@meow/content';
-import type { LessonData, Progress, AttemptInput, Stars } from '@meow/core';
+import type { LessonData, Progress, AttemptInput, Stars, CustomItem, CustomItemInput, CustomBulkInput } from '@meow/core';
 
 export class ApiError extends Error {
   status: number;
@@ -62,6 +62,12 @@ export const api = {
   createInvite: (b: { role: 'admin' | 'user'; note?: string; expiresInDays?: number }) => request<Invite>('POST', '/api/admin/invites', b),
   deleteInvite: (code: string) => request<void>('DELETE', `/api/admin/invites/${encodeURIComponent(code)}`),
   members: () => request<Member[]>('GET', '/api/admin/users'),
+
+  myItems: () => request<CustomItem[]>('GET', '/api/my/items'),
+  createItem: (b: CustomItemInput) => request<CustomItem>('POST', '/api/my/items', b),
+  updateItem: (id: number, b: CustomItemInput) => request<CustomItem>('PUT', `/api/my/items/${id}`, b),
+  deleteItem: (id: number) => request<void>('DELETE', `/api/my/items/${id}`),
+  bulkItems: (b: CustomBulkInput) => request<CustomItem[]>('POST', '/api/my/items/bulk', b),
 };
 
 export type { I18n };

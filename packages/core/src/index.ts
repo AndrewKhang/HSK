@@ -9,6 +9,7 @@ export * from './grammar.ts';
 export * from './sets.ts';
 export * from './check.ts';
 export * from './progress.ts';
+export * from './custom.ts';
 
 /** Gắn danh sách từ vào từng bài (bài lưu wordIds, quiz cần object Word). */
 export function resolveLevels(levels: Level[], words: Word[]): (Omit<Level, 'units'> & { units: LessonData[] })[] {

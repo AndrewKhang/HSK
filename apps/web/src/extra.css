@@ -16,4 +16,54 @@ a.prow, a.lvl { text-decoration: none; }
 .soon-tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; font: 700 11px var(--f-body); background: var(--surface); border: 1.5px solid var(--line); color: var(--muted, #8a7f99); vertical-align: middle; }
 .btn[disabled] { opacity: .55; cursor: not-allowed; transform: none; }
 .soon-card { opacity: .6; cursor: not-allowed; }
-.hero .row { flex-wrap: wrap; }
+/* 4 nút trang chủ: lưới 2 cột, nút rộng bằng nhau; điện thoại 1 cột */
+.hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
+.hero-actions .btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 56px; text-align: center; }
+@media (max-width: 560px) { .hero-actions { grid-template-columns: 1fr; } }
+/* trang Thêm từ */
+.form .err { color: var(--bad); font-weight: 600; font-size: 13px; }
+.form input[aria-invalid="true"], .form textarea[aria-invalid="true"] { border-color: var(--bad); }
+.form textarea { width: 100%; border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; font: 600 16px var(--f-body); background: var(--surface); color: var(--ink); resize: vertical; }
+.w .hz .soon-tag { font-size: 11px; }
+/* tab "Nội dung của tôi": thẻ lưới, gom theo bài */
+.my-head { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; }
+.my-head input[type=search] { flex: 1; min-width: 200px; max-width: 360px; border: 2px solid var(--line); border-radius: 99px; padding: 8px 14px; font: 600 15px var(--f-body); background: var(--surface); color: var(--ink); }
+.my-group { margin-top: 14px; }
+.my-group h3.sub { margin: 0 0 10px; }
+.my-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.my-card { position: relative; border: 2px solid var(--line); border-radius: 18px; padding: 14px 14px 12px; background: var(--surface); transition: transform .12s, box-shadow .12s; }
+.my-card:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--line); }
+.my-card.is-grammar { background: color-mix(in srgb, var(--surface) 85%, #c9b6ff); }
+.my-word { display: flex; align-items: center; gap: 10px; padding-right: 64px; }
+.my-emoji { font-size: 30px; line-height: 1; }
+.my-hz { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.my-pattern { font-size: 18px; font-weight: 800; }
+.my-card .py { color: var(--purple-d); font-weight: 800; }
+.my-mean { margin-top: 8px; font-weight: 700; }
+.my-ex { margin-top: 4px; font-size: 14px; color: var(--muted, #8a7f99); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.my-actions { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+.icon-btn { display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border-radius: 99px; border: 2px solid var(--line); background: var(--surface); font: 800 13px var(--f-body); color: var(--ink); text-decoration: none; cursor: pointer; }
+.icon-btn:hover { border-color: var(--purple-d); }
+.icon-btn.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+/* 4 nút trang chủ: mặc định tím nhạt; rê chuột → cam, nổi lên, emoji lắc nhẹ */
+.hero-actions .btn { transition: background-color .2s, color .2s, box-shadow .2s, transform .2s; }
+.hero-actions .btn .ic { display: inline-block; }
+.hero-actions .btn:not([disabled]):hover,
+.hero-actions .btn:not([disabled]):focus-visible {
+  background: var(--orange); color: #4a2a05;
+  box-shadow: 0 8px 0 var(--orange-d), 0 14px 24px rgb(255 169 77 / .35);
+  transform: translateY(-3px);
+}
+.hero-actions .btn:not([disabled]):hover .ic,
+.hero-actions .btn:not([disabled]):focus-visible .ic { animation: meow-wiggle .5s ease; }
+.hero-actions .btn:not([disabled]):active { transform: translateY(3px); box-shadow: 0 2px 0 var(--orange-d); }
+@keyframes meow-wiggle {
+  0%, 100% { transform: rotate(0) scale(1); }
+  25% { transform: rotate(-15deg) scale(1.25); }
+  60% { transform: rotate(12deg) scale(1.25); }
+}
+/* người dùng bật "giảm chuyển động" trong hệ điều hành → chỉ đổi màu, không nhảy/lắc */
+@media (prefers-reduced-motion: reduce) {
+  .hero-actions .btn, .hero-actions .btn:hover { transform: none; transition: background-color .2s, color .2s; }
+  .hero-actions .btn .ic { animation: none !important; }
+}

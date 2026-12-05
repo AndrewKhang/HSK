@@ -156,7 +156,10 @@ export function qError(rng: Rng, e: Err): Draft<MCQuestion> {
 }
 
 export function qMatch(rng: Rng, words: Word[], mode: 'meaning' | 'pinyin'): Draft<MatchQuestion> {
-  const ws = pick(rng, words, 5);
+    // Hai ô trùng chữ (hoặc trùng nghĩa/pinyin) thì không biết nối ô nào là đúng → chỉ lấy các từ phân biệt được
+  const right = (w: Word) => (mode === 'pinyin' ? w.pinyin : labelKey(w.meaning));
+  const distinct = words.filter((w, i) => words.findIndex((x) => x.hanzi === w.hanzi || right(x) === right(w)) === i);
+  const ws = pick(rng, distinct, 5);
   return {
     kind: 'match', prompt: mode === 'pinyin' ? 'matchPinyin' : 'match',
     pairs: ws.map((w) => ({ left: w.hanzi, right: mode === 'pinyin' ? w.pinyin : w.meaning })),

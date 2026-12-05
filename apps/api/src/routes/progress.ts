@@ -4,8 +4,8 @@
 
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
-import { eq, inArray, sql } from 'drizzle-orm';
-import { AttemptInput, xpForAttempt, starsForAttempt, starScope, isGraded, type Progress, type Stars } from '@meow/core';
+import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
+import { AttemptInput, xpForAttempt, starsForAttempt, starScope, isGraded, isMyUnit, type Progress, type Stars } from '@meow/core';
 import type { Db } from '../db/client.ts';
 import * as t from '../db/schema.ts';
 import { parse, requireUser, HttpError, noContent } from '../lib/http.ts';
@@ -48,9 +48,13 @@ export function progressRoutes(app: FastifyInstance, db: Db) {
     if (a.mode === 'level-test') {
       const [lv] = await db.select().from(t.levels).where(eq(t.levels.level, a.level));
       if (!lv) throw new HttpError(404, 'Không có cấp độ này', 'not_found');
-      } else if (a.mode !== 'final-test') {
-      const [u] = await db.select({ id: t.units.id }).from(t.units).where(eq(t.units.id, a.unitId));
-      if (!u) throw new HttpError(404, 'Không có bài này', 'not_found');
+          } else if (a.mode !== 'final-test') {
+      // Bài "⭐ Từ của tôi" (vd "1-my") không nằm trong bảng units: chỉ hợp lệ khi người này có nội dung riêng ở cấp đó
+      const found = isMyUnit(a.unitId)
+        ? await db.select({ id: t.customItems.id }).from(t.customItems)
+          .where(and(eq(t.customItems.userId, user.id), eq(t.customItems.level, Number.parseInt(a.unitId)), isNull(t.customItems.unitId))).limit(1)
+        : await db.select({ id: t.units.id }).from(t.units).where(eq(t.units.id, a.unitId));
+      if (!found.length) throw new HttpError(404, 'Không có bài này', 'not_found');
     }
 
     const xp = xpForAttempt(a);
